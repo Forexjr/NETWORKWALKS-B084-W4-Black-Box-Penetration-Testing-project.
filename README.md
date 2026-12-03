@@ -109,8 +109,6 @@ The private instructor submission will contain the detailed evidence required fo
 
 ## Repository structure
 
-## Repository structure
-
 ```text
 .
 ├── README.md
