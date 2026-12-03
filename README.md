@@ -98,7 +98,6 @@ Assessment documentation is being prepared for private instructor review. No con
 
 Any findings will be published only if the instructor explicitly authorizes their disclosure.
 
-Any findings will be published only if the instructor explicitly authorizes their disclosure.
 
 ## Milestone 4 — Final Penetration Testing Report
 
