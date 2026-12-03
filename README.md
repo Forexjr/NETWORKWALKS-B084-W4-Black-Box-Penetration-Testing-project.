@@ -1,166 +1,128 @@
-# NETWORKWALKS B084 – WEEK 4
-# Black-Box Penetration Testing
+# NetworkWalks B084 · Week 4
 
-### Web Application Security Assessment & PDF Password Security Analysis
+## Black-Box Penetration Testing Assessment
 
-![Platform](https://img.shields.io/badge/Platform-Kali%20Linux-blue)
-![Assessment](https://img.shields.io/badge/Assessment-Black--Box%20Penetration%20Testing-red)
-![Training](https://img.shields.io/badge/Training-NetworkWalks-orange)
-![Status](https://img.shields.io/badge/Status-Completed-success)
+**Web application security assessment and PDF password-security analysis**
 
-## Project Overview
+![Assessment](https://img.shields.io/badge/Assessment-Black--Box%20Penetration%20Testing-8A2BE2)
+![Training](https://img.shields.io/badge/Training-NetworkWalks%20Academy-orange)
+![Batch](https://img.shields.io/badge/Batch-B084-blue)
+![Environment](https://img.shields.io/badge/Environment-Simulated-success)
+![Evidence](https://img.shields.io/badge/Public%20evidence-Sanitized-lightgrey)
 
-This repository documents my practical cybersecurity experience during the NetworkWalks B084 Week 4 Black-Box Penetration Testing assessment.
+> Sanitized portfolio documentation of an authorized practical assessment in a simulated hospital environment. Confidential source material and sensitive evidence are intentionally not included.
 
-The assessment involved testing a simulated hospital web application, examining its authentication mechanism, demonstrating SQL injection, identifying password-protected PDF documents, extracting PDF password hashes, performing dictionary-based password auditing, and decrypting the documents within the authorized training environment.
+## Overview
 
-The project demonstrates practical experience in web application security testing, password auditing, Kali Linux, evidence handling, and security remediation.
+This repository documents my **NetworkWalks B084 Week 4 Black-Box Penetration Testing** practical assessment. The exercise covered authentication testing of the simulated Mediroza General Hospital patient portal and password-security analysis of three password-protected PDF reports.
 
-**Confidentiality Notice:** Original assessment screenshots, confidential PDF documents, patient information, employee information, recovered passwords, and password hashes are intentionally excluded from this public repository.
+The assessment demonstrated an SQL injection login bypass in the training application. The three PDFs were then assessed through hash extraction, dictionary-based password auditing, and decryption. This README summarizes the reported methodology and outcomes without publishing exploit payloads or confidential evidence.
 
-## Assessment Objectives
+## Scope and authorization
 
-- Assess the security of a simulated web application.
-- Examine login functionality and authentication security.
-- Demonstrate SQL injection vulnerabilities.
-- Identify password-protected PDF documents.
-- Extract PDF password hashes.
-- Perform dictionary-based password auditing.
-- Compare password-auditing tools and wordlists.
-- Decrypt the assessed PDF documents.
-- Document security observations and remediation recommendations.
+- **Target:** Mediroza General Hospital — simulated training environment
+- **Assessment:** NetworkWalks B084, Week 4 practical assessment
+- **Approach:** Black-box application and document-security assessment
+- **Use:** Educational portfolio documentation
 
-## Tools and Technologies
+The described activity was performed within the authorized practical exercise. This report does not grant permission to test any other system.
 
-| Tool | Purpose |
+## Assessment workflow
+
+1. **Login security testing** — Examined the simulated patient portal login and demonstrated an SQL injection login bypass during the exercise.
+2. **PDF discovery** — Identified three password-protected PDF reports within the exercise scope.
+3. **Hash extraction** — Used the NetworkWalks Hash Calculator to extract password hashes from the three PDFs. Hash values are not published.
+4. **Dictionary auditing: first two PDFs** — Used NetworkWalks Password Cracker and its built-in 100-entry dictionary; both passwords were recovered during the exercise.
+5. **Dictionary auditing: third PDF** — The built-in dictionary did not find a match. John the Ripper on Kali Linux, using the RockYou wordlist, recovered the third password.
+6. **PDF decryption** — Used QPDF to decrypt all three PDFs as part of the exercise. The original documents and decrypted files are not included here.
+
+## Tools and techniques
+
+| Tool or technique | Use in the assessment |
 |---|---|
-| Kali Linux | Penetration-testing environment |
-| Firefox | Web application access |
-| NetworkWalks Hash Calculator | PDF password hash extraction |
-| NetworkWalks Password Cracker | Dictionary-based password auditing |
-| John the Ripper | Password auditing with a larger wordlist |
-| RockYou Wordlist | Password dictionary |
-| QPDF | PDF decryption |
+| Kali Linux | Assessment environment |
+| Firefox | Access to the simulated web application |
+| SQL injection testing | Login security assessment; no payloads are published |
+| NetworkWalks Hash Calculator | PDF password-hash extraction |
+| NetworkWalks Password Cracker | Dictionary audit of the first two PDFs using its built-in 100-entry dictionary |
+| John the Ripper | Dictionary audit of the third PDF |
+| RockYou wordlist | Dictionary used with John the Ripper |
+| QPDF | Decryption of the three PDFs during the exercise |
 
-**Technique:** SQL injection for authentication security testing.
+## Outcomes
 
-## Assessment Methodology
-
-### 1. Web Application Login Testing
-
-I examined the login functionality of the simulated Mediroza General Hospital patient portal.
-
-During the authorized practical exercise, SQL injection was used to demonstrate a login bypass.
-
-This demonstrated the security risks associated with insecure SQL query construction and inadequate authentication protection.
-
-### 2. PDF Document Discovery
-
-After gaining access to the portal within the exercise scope, I identified and obtained three password-protected PDF reports.
-
-These documents were selected for password-security assessment.
-
-### 3. PDF Password Hash Extraction
-
-I used the NetworkWalks Hash Calculator to analyze the three PDF documents and extract their password hashes.
-
-The extracted hashes were prepared for dictionary-based password auditing.
-
-### 4. Password Auditing – First Two PDFs
-
-I used the NetworkWalks Password Cracker with its built-in dictionary of 100 password entries.
-
-Both passwords were successfully recovered.
-
-### 5. Password Auditing – Third PDF
-
-The built-in NetworkWalks dictionary did not recover the third PDF password.
-
-I continued the assessment using John the Ripper on Kali Linux with the RockYou wordlist.
-
-The third password was successfully recovered.
-
-This demonstrated the importance of wordlist selection and the limitations of smaller password dictionaries.
-
-### 6. PDF Decryption
-
-After recovering the passwords, I used QPDF to decrypt all three PDF documents as part of the authorized assessment.
-
-This completed the PDF password-auditing workflow.
-
-## Results Summary
-
-| Assessment Activity | Result |
+| Activity | Reported outcome |
 |---|---|
-| Web application login testing | SQL injection login bypass demonstrated |
-| PDF documents examined | 3 |
-| PDF password hashes extracted | 3 |
-| NetworkWalks password auditing | 2 passwords recovered |
-| John the Ripper password auditing | 1 password recovered |
-| PDF decryption | Completed for all 3 documents |
+| Simulated portal login testing | SQL injection login bypass demonstrated |
+| Password-protected PDFs assessed | 3 |
+| PDF password hashes extracted | 3; values withheld |
+| NetworkWalks Password Cracker | 2 passwords recovered |
+| John the Ripper with RockYou | 1 password recovered |
+| QPDF decryption | Completed for all 3 PDFs during the exercise |
 
-## Security Observations and Recommendations
+These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents.
 
-### Finding 1: SQL Injection
+## Security observations and recommendations
 
-**Observation:** SQL injection was successfully demonstrated against the simulated application's login functionality.
+### SQL injection and authentication
 
-**Potential impact:** Inadequate SQL injection protection may allow unauthorized access and compromise application data.
+**Observation:** SQL injection was used to demonstrate a login bypass in the simulated application.
 
 **Recommendations:**
-- Implement parameterized SQL queries and prepared statements.
-- Apply server-side input validation.
-- Enforce secure authentication mechanisms.
-- Apply least-privilege database permissions.
-- Conduct regular web application security assessments.
+- Use parameterized queries or prepared statements for database access.
+- Apply server-side input validation and safe error handling.
+- Enforce appropriate authentication controls and least-privilege database permissions.
+- Include security testing in the application development and maintenance lifecycle.
 
-### Finding 2: Weak PDF Passwords
+### PDF password security
 
-**Observation:** Dictionary-based password auditing successfully recovered the passwords protecting all three assessed PDF documents.
-
-**Potential impact:** Weak or predictable document passwords may expose sensitive information if documents are obtained by unauthorized parties.
+**Observation:** Dictionary-based auditing recovered passwords for all three assessed PDFs in this exercise. This indicates that the tested passwords were present in the dictionaries used; it does not, by itself, establish a general weakness in the PDF encryption implementation.
 
 **Recommendations:**
-- Use strong, unique document passwords.
-- Avoid predictable and commonly used passwords.
-- Apply appropriate document access controls.
-- Protect sensitive documents during storage and transmission.
-- Review document encryption and password policies.
+- Use long, unique, randomly generated passwords for protected documents.
+- Avoid common or predictable passwords and do not reuse passwords.
+- Limit access to sensitive documents and protect them in storage and transit.
+- Assess document protection against the organization’s security requirements.
 
-## Skills Demonstrated
+## Evidence and confidentiality
 
-- Black-box penetration testing
-- Web application security assessment
-- SQL injection testing
-- Authentication security testing
-- PDF password hash extraction
-- Dictionary-based password auditing
-- John the Ripper
-- Kali Linux command-line operations
-- QPDF document security operations
-- Security documentation and remediation
+Only sanitized, non-sensitive supporting material is appropriate for this public repository. **No confidential evidence is published here.** Original screenshots, patient or employee information, PDF files or contents, recovered passwords, password hashes, credentials, and other sensitive assessment artifacts must remain private and out of Git history.
 
-## Evidence and Confidentiality
+See [`evidence/README.md`](evidence/README.md) for the public evidence policy and the safe directory layout. The `evidence/private/` path is excluded by `.gitignore` as a precaution; do not put confidential assessment files into this repository, even if ignored.
 
-Due to the confidential nature of the assessment evidence, original screenshots and extracted documents are retained privately and are not included in this public repository.
+## Repository structure
 
-The methodology and results are documented in sanitized form.
+```text
+.
+├── README.md
+├── .gitignore
+└── evidence/
+    ├── README.md
+    └── public/
+        └── README.md
+```
 
-No patient records, employee information, confidential PDF contents, credentials, recovered passwords, or password hashes are intentionally published here.
+## Skills demonstrated
+
+- Black-box security assessment in an authorized simulated environment
+- Web application authentication testing
+- SQL injection risk identification
+- PDF password-hash extraction and dictionary auditing
+- Use of NetworkWalks assessment tools, John the Ripper, Kali Linux, and QPDF
+- Sanitized technical reporting and remediation recommendations
+- Confidential evidence handling
 
 ## Disclaimer
 
-This repository documents an educational penetration-testing assessment conducted within the authorized scope of a simulated training environment.
+This repository is a sanitized educational portfolio report of the NetworkWalks B084 Week 4 practical assessment. It contains no patient records, employee information, confidential documents, recovered passwords, password hashes, credentials, exploit payloads, or sensitive screenshots.
 
-The techniques and results are presented for educational and professional portfolio purposes.
-
-Security testing should only be conducted against systems for which explicit authorization has been granted.
+Security testing must only be performed on systems for which explicit authorization has been granted. Do not use this documentation as authorization to access, test, or disclose information from any third-party system.
 
 ---
 
-**Training Provider:** NetworkWalks Academy  
+**Training provider:** NetworkWalks Academy  
 **Batch:** B084  
-**Assessment:** Week 4 – Black-Box Penetration Testing  
-**Target:** Mediroza General Hospital (Simulated Training Environment)
+**Assessment:** Week 4 — Black-Box Penetration Testing  
+**Target:** Mediroza General Hospital (simulated training environment)
 
 *Learning through practice. Building practical cybersecurity skills.*

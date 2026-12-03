@@ -1,0 +1,42 @@
+# Confidential assessment evidence and common sensitive artifacts
+# Keep originals outside this repository; these rules are defense-in-depth only.
+/evidence/private/
+
+# Credentials, secrets, and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Assessment documents, extracted hashes, and potentially sensitive captures
+*.pdf
+*.hash
+*.pcap
+*.pcapng
+*.sqlite
+*.db
+*.dump
+*.sql
+*.bak
+*.zip
+*.7z
+*.rar
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+*.jsonl
+*.log
+
+# Common screenshot and image formats; only add cleared, sanitized evidence intentionally
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.tif
+*.tiff
