@@ -98,6 +98,18 @@ Assessment documentation is being prepared for private instructor review. No con
 
 Any findings will be published only if the instructor explicitly authorizes their disclosure.
 
+Any findings will be published only if the instructor explicitly authorizes their disclosure.
+
+## Milestone 4 — Final Penetration Testing Report
+
+**Status:** Report preparation and final review.
+
+The final assessment report will consolidate the authorized testing activities, methodology, findings, supporting evidence, risk assessments, and remediation recommendations.
+
+The private instructor submission will contain the detailed evidence required for assessment. Confidential records and sensitive artifacts are excluded from this public repository.
+
+## Repository structure
+
 ## Repository structure
 
 ```text
