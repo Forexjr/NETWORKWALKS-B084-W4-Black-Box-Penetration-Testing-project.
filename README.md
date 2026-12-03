@@ -90,6 +90,14 @@ Only sanitized, non-sensitive supporting material is appropriate for this public
 
 See [`evidence/README.md`](evidence/README.md) for the public evidence policy and the safe directory layout. The `evidence/private/` path is excluded by `.gitignore` as a precaution; do not put confidential assessment files into this repository, even if ignored.
 
+### Milestone 3 — Data Exposure Assessment
+
+**Status:** Pending final review and instructor approval.
+
+Assessment documentation is being prepared for private instructor review. No confidential database records, personal information, credentials, or sensitive findings are included in this public repository.
+
+Any findings will be published only if the instructor explicitly authorizes their disclosure.
+
 ## Repository structure
 
 ```text
