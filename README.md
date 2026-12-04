@@ -16,7 +16,7 @@
 
 This repository documents my **NetworkWalks B084 Week 4 Black-Box Penetration Testing** practical assessment. The exercise covered authentication testing of the simulated Mediroza General Hospital patient portal, reconnaissance and data-exposure assessment, and password-security analysis of three password-protected PDF reports.
 
-The assessment demonstrated an SQL injection login bypass in the training application. The document-security work included password-hash extraction, dictionary-based password auditing, and PDF decryption. During the data-exposure assessment, reconnaissance and PDF metadata analysis led to the discovery of a database backup in a web-accessible directory. The retrieved SQL backup contained staff and shareholder information. A sanitized Milestone 3 report is included in this repository; the original confidential evidence is not.
+The assessment demonstrated an SQL injection login bypass in the training application. The document-security work included password-hash extraction, dictionary-based password auditing, and PDF decryption. During the data-exposure assessment, reconnaissance and PDF metadata analysis led to a manual browser check of the `/old/` path, where the web server displayed a directory index listing a database backup. The retrieved SQL backup contained staff and shareholder information. A sanitized Milestone 3 report is included in this repository; the original confidential evidence is not.
 
 ## Scope and authorization
 
@@ -32,7 +32,7 @@ The described activity was performed within the authorized practical exercise. T
 1. **Login security testing** — Examined the simulated patient portal login and demonstrated an SQL injection login bypass during the exercise.
 2. **Web reconnaissance** — Retrieved the site's `robots.txt` file and reviewed the listed paths as reconnaissance information, not as proof of access.
 3. **PDF metadata inspection** — Used ExifTool to identify internal document metadata and a comment referring to a database-backup location.
-4. **Directory/file enumeration** — Discovered a database backup in a web-accessible directory during the exercise.
+4. **Manual browser inspection** — Visited the `/old/` path after finding the location clue in PDF metadata; the server displayed a directory index listing a database backup.
 5. **Data-exposure assessment** — Downloaded and inspected the SQL backup. Its structure contained staff and shareholder tables with confidential information. Raw records are not published.
 6. **PDF password assessment** — Identified three password-protected PDF reports and extracted their password hashes. Hash values are not published.
 7. **Dictionary auditing: first two PDFs** — Used NetworkWalks Password Cracker and its built-in 100-entry dictionary; both passwords were recovered during the exercise.
@@ -47,7 +47,7 @@ The described activity was performed within the authorized practical exercise. T
 | Firefox | Access to the simulated web application |
 | `curl` | Retrieval of public reconnaissance information such as `robots.txt` |
 | ExifTool | PDF metadata inspection |
-| Directory/file enumeration | Discovery of the exposed backup location |
+| Manual browser inspection | `/old/` directory index displayed the backup listing |
 | SQL injection testing | Login security assessment; no payloads are published |
 | NetworkWalks Hash Calculator | PDF password-hash extraction |
 | NetworkWalks Password Cracker | Dictionary audit of the first two PDFs using its built-in 100-entry dictionary |
@@ -69,7 +69,7 @@ The described activity was performed within the authorized practical exercise. T
 | John the Ripper with RockYou | 1 password recovered |
 | QPDF decryption | Completed for all 3 PDFs during the exercise |
 
-These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents. The exact backup URL and enumeration utility should be confirmed against the private evidence before final instructor submission.
+These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents. The exact backup URL should be confirmed against the private evidence before final instructor submission. The discovery method was manual browser inspection of `/old/`, not a directory-enumeration utility.
 
 ## Security observations and recommendations
 
@@ -85,7 +85,7 @@ These are outcomes reported from the practical exercise, not a claim that the sa
 
 ### Sensitive database backup exposure
 
-**Observation:** Directory/file enumeration and a clue in PDF metadata led to the discovery and retrieval of a database backup from a web-accessible directory. The supplied SQL dump contained staff and shareholder tables with confidential personal, employment, salary, and ownership information.
+**Observation:** A clue in PDF metadata led to a manual browser visit to `/old/`, where a web-accessible directory index listed a database backup that was retrieved for assessment. The supplied SQL dump contained staff and shareholder tables with confidential personal, employment, salary, and ownership information.
 
 **Recommendations:**
 - Remove database backups from publicly accessible web directories.
