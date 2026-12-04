@@ -47,11 +47,11 @@ The public report intentionally omits the internal username and patient-related 
 
 **Security significance:** Metadata can unintentionally disclose internal usernames, software details, operational comments, and file-location clues. Such information can assist subsequent reconnaissance.
 
-### 3.3 Directory/file enumeration and backup discovery
+### 3.3 Manual inspection of the moved-data location
 
-Directory/file enumeration was used during the exercise. The database backup was discovered in a web-accessible directory and downloaded for assessment.
+After the PDF metadata comment referred to a database backup moved to an old web location, the assessor manually opened the `/old/` path in a browser to check the moved data. The web server returned a directory index that listed a SQL database backup. The backup was then accessed and downloaded for assessment.
 
-The exact enumeration utility and complete request/response evidence have not been recorded in this public summary. The exact URL and access-control behavior should be confirmed against the private evidence before the final instructor submission.
+This was a direct manual browser check, not the use of a directory-enumeration utility. The public report intentionally omits the full backup URL and filename; the private assessment evidence should retain the exact address and relevant response.
 
 ### 3.4 Backup inspection
 
@@ -132,7 +132,7 @@ Metadata disclosure may help an attacker identify internal users, technology in 
 
 - Original SQL backup and source PDF are confidential and are not committed to this repository.
 - No personal records, identifiers, contact information, salaries, shareholder identities, credentials, passwords, hashes, or unredacted screenshots are reproduced here.
-- The exact enumeration utility, exact backup URL, and complete HTTP response evidence have not been confirmed in this public report.
+- The exact backup URL and complete HTTP response evidence are retained for confirmation against the private assessment evidence. The discovery method was manual browser inspection of `/old/`, where the server displayed a directory index.
 - The existence and contents of the retrieved backup are demonstrated by the supplied assessment evidence. The full extent of exposure to other parties is not established by the file alone.
 - Severity ratings are provisional and should be validated against the instructor's rubric and the confirmed access conditions.
 
