@@ -14,15 +14,15 @@
 
 ## Overview
 
-This repository documents my **NetworkWalks B084 Week 4 Black-Box Penetration Testing** practical assessment. The exercise covered authentication testing of the simulated Mediroza General Hospital patient portal and password-security analysis of three password-protected PDF reports.
+This repository documents my **NetworkWalks B084 Week 4 Black-Box Penetration Testing** practical assessment. The exercise covered authentication testing of the simulated Mediroza General Hospital patient portal, reconnaissance and data-exposure assessment, and password-security analysis of three password-protected PDF reports.
 
-The assessment demonstrated an SQL injection login bypass in the training application. The three PDFs were then assessed through hash extraction, dictionary-based password auditing, and decryption. This README summarizes the reported methodology and outcomes without publishing exploit payloads or confidential evidence.
+The assessment demonstrated an SQL injection login bypass in the training application. The document-security work included password-hash extraction, dictionary-based password auditing, and PDF decryption. During the data-exposure assessment, reconnaissance and PDF metadata analysis led to the discovery of a database backup in a web-accessible directory. The retrieved SQL backup contained staff and shareholder information. A sanitized Milestone 3 report is included in this repository; the original confidential evidence is not.
 
 ## Scope and authorization
 
 - **Target:** Mediroza General Hospital — simulated training environment
 - **Assessment:** NetworkWalks B084, Week 4 practical assessment
-- **Approach:** Black-box application and document-security assessment
+- **Approach:** Black-box application, reconnaissance, document-metadata, and data-exposure assessment
 - **Use:** Educational portfolio documentation
 
 The described activity was performed within the authorized practical exercise. This report does not grant permission to test any other system.
@@ -30,11 +30,14 @@ The described activity was performed within the authorized practical exercise. T
 ## Assessment workflow
 
 1. **Login security testing** — Examined the simulated patient portal login and demonstrated an SQL injection login bypass during the exercise.
-2. **PDF discovery** — Identified three password-protected PDF reports within the exercise scope.
-3. **Hash extraction** — Used the NetworkWalks Hash Calculator to extract password hashes from the three PDFs. Hash values are not published.
-4. **Dictionary auditing: first two PDFs** — Used NetworkWalks Password Cracker and its built-in 100-entry dictionary; both passwords were recovered during the exercise.
-5. **Dictionary auditing: third PDF** — The built-in dictionary did not find a match. John the Ripper on Kali Linux, using the RockYou wordlist, recovered the third password.
-6. **PDF decryption** — Used QPDF to decrypt all three PDFs as part of the exercise. The original documents and decrypted files are not included here.
+2. **Web reconnaissance** — Retrieved the site's `robots.txt` file and reviewed the listed paths as reconnaissance information, not as proof of access.
+3. **PDF metadata inspection** — Used ExifTool to identify internal document metadata and a comment referring to a database-backup location.
+4. **Directory/file enumeration** — Discovered a database backup in a web-accessible directory during the exercise.
+5. **Data-exposure assessment** — Downloaded and inspected the SQL backup. Its structure contained staff and shareholder tables with confidential information. Raw records are not published.
+6. **PDF password assessment** — Identified three password-protected PDF reports and extracted their password hashes. Hash values are not published.
+7. **Dictionary auditing: first two PDFs** — Used NetworkWalks Password Cracker and its built-in 100-entry dictionary; both passwords were recovered during the exercise.
+8. **Dictionary auditing: third PDF** — The built-in dictionary did not find a match. John the Ripper on Kali Linux, using the RockYou wordlist, recovered the third password.
+9. **PDF decryption** — Used QPDF to decrypt all three PDFs as part of the exercise. The original documents and decrypted files are not included here.
 
 ## Tools and techniques
 
@@ -42,6 +45,9 @@ The described activity was performed within the authorized practical exercise. T
 |---|---|
 | Kali Linux | Assessment environment |
 | Firefox | Access to the simulated web application |
+| `curl` | Retrieval of public reconnaissance information such as `robots.txt` |
+| ExifTool | PDF metadata inspection |
+| Directory/file enumeration | Discovery of the exposed backup location |
 | SQL injection testing | Login security assessment; no payloads are published |
 | NetworkWalks Hash Calculator | PDF password-hash extraction |
 | NetworkWalks Password Cracker | Dictionary audit of the first two PDFs using its built-in 100-entry dictionary |
@@ -54,13 +60,16 @@ The described activity was performed within the authorized practical exercise. T
 | Activity | Reported outcome |
 |---|---|
 | Simulated portal login testing | SQL injection login bypass demonstrated |
+| Reconnaissance and metadata review | Backup-location clue identified |
+| Database backup assessment | Web-accessible SQL backup retrieved and inspected |
+| Data contained in backup | Staff and shareholder tables; confidential values withheld |
 | Password-protected PDFs assessed | 3 |
 | PDF password hashes extracted | 3; values withheld |
 | NetworkWalks Password Cracker | 2 passwords recovered |
 | John the Ripper with RockYou | 1 password recovered |
 | QPDF decryption | Completed for all 3 PDFs during the exercise |
 
-These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents.
+These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents. The exact backup URL and enumeration utility should be confirmed against the private evidence before final instructor submission.
 
 ## Security observations and recommendations
 
@@ -74,6 +83,28 @@ These are outcomes reported from the practical exercise, not a claim that the sa
 - Enforce appropriate authentication controls and least-privilege database permissions.
 - Include security testing in the application development and maintenance lifecycle.
 
+### Sensitive database backup exposure
+
+**Observation:** Directory/file enumeration and a clue in PDF metadata led to the discovery and retrieval of a database backup from a web-accessible directory. The supplied SQL dump contained staff and shareholder tables with confidential personal, employment, salary, and ownership information.
+
+**Recommendations:**
+- Remove database backups from publicly accessible web directories.
+- Store backups in dedicated, access-controlled locations.
+- Enforce authentication, authorization, and least-privilege access.
+- Encrypt backups at rest and during transfer.
+- Review web-server access logs and backup-retention procedures.
+
+See the [Milestone 3 Data Exposure Assessment](reports/milestone-3-data-exposure-assessment.md) for the sanitized finding descriptions, impact analysis, evidence limitations, and remediation priorities.
+
+### PDF metadata disclosure
+
+**Observation:** PDF metadata disclosed internal application details and an operational comment referring to a backup location.
+
+**Recommendations:**
+- Sanitize document metadata before external distribution.
+- Remove internal usernames, comments, paths, and unnecessary software details.
+- Review metadata generated by document and reporting systems.
+
 ### PDF password security
 
 **Observation:** Dictionary-based auditing recovered passwords for all three assessed PDFs in this exercise. This indicates that the tested passwords were present in the dictionaries used; it does not, by itself, establish a general weakness in the PDF encryption implementation.
@@ -86,26 +117,23 @@ These are outcomes reported from the practical exercise, not a claim that the sa
 
 ## Evidence and confidentiality
 
-Only sanitized, non-sensitive supporting material is appropriate for this public repository. **No confidential evidence is published here.** Original screenshots, patient or employee information, PDF files or contents, recovered passwords, password hashes, credentials, and other sensitive assessment artifacts must remain private and out of Git history.
+Only sanitized, non-sensitive supporting material is appropriate for this public repository. **No confidential evidence is published here.** Original screenshots, patient or employee information, SQL backups, PDF files or contents, recovered passwords, password hashes, credentials, and other sensitive assessment artifacts must remain private and out of Git history.
 
 See [`evidence/README.md`](evidence/README.md) for the public evidence policy and the safe directory layout. The `evidence/private/` path is excluded by `.gitignore` as a precaution; do not put confidential assessment files into this repository, even if ignored.
 
-### Milestone 3 — Data Exposure Assessment
+## Milestone 3 — Data Exposure Assessment
 
-**Status:** Pending final review and instructor approval.
+**Status:** Sanitized report added; pending instructor review and approval.
 
-Assessment documentation is being prepared for private instructor review. No confidential database records, personal information, credentials, or sensitive findings are included in this public repository.
+The report documents the exposed database backup and PDF metadata observations without reproducing confidential records. The original SQL backup, source PDF, and any unredacted screenshots remain private and are not part of this repository.
 
-Any findings will be published only if the instructor explicitly authorizes their disclosure.
-
+[Read the Milestone 3 Data Exposure Assessment](reports/milestone-3-data-exposure-assessment.md).
 
 ## Milestone 4 — Final Penetration Testing Report
 
 **Status:** Report preparation and final review.
 
-The final assessment report will consolidate the authorized testing activities, methodology, findings, supporting evidence, risk assessments, and remediation recommendations.
-
-The private instructor submission will contain the detailed evidence required for assessment. Confidential records and sensitive artifacts are excluded from this public repository.
+The final assessment report will consolidate the authorized testing activities, methodology, findings, supporting evidence, risk assessments, and remediation recommendations. The private instructor submission will contain any detailed evidence required for assessment, using the authorized private submission channel.
 
 ## Repository structure
 
@@ -113,6 +141,8 @@ The private instructor submission will contain the detailed evidence required fo
 .
 ├── README.md
 ├── .gitignore
+├── reports/
+│   └── milestone-3-data-exposure-assessment.md
 └── evidence/
     ├── README.md
     └── public/
@@ -122,7 +152,9 @@ The private instructor submission will contain the detailed evidence required fo
 ## Skills demonstrated
 
 - Black-box security assessment in an authorized simulated environment
-- Web application authentication testing
+- Web reconnaissance and interpretation of `robots.txt`
+- PDF metadata inspection with ExifTool
+- Directory/file enumeration and sensitive-file discovery
 - SQL injection risk identification
 - PDF password-hash extraction and dictionary auditing
 - Use of NetworkWalks assessment tools, John the Ripper, Kali Linux, and QPDF
@@ -131,7 +163,7 @@ The private instructor submission will contain the detailed evidence required fo
 
 ## Disclaimer
 
-This repository is a sanitized educational portfolio report of the NetworkWalks B084 Week 4 practical assessment. It contains no patient records, employee information, confidential documents, recovered passwords, password hashes, credentials, exploit payloads, or sensitive screenshots.
+This repository is a sanitized educational portfolio report of the NetworkWalks B084 Week 4 practical assessment. It contains no patient records, employee information, confidential documents, SQL backups, recovered passwords, password hashes, credentials, exploit payloads, or sensitive screenshots.
 
 Security testing must only be performed on systems for which explicit authorization has been granted. Do not use this documentation as authorization to access, test, or disclose information from any third-party system.
 
