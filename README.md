@@ -69,7 +69,7 @@ The described activity was performed within the authorized practical exercise. T
 | John the Ripper with RockYou | 1 password recovered |
 | QPDF decryption | Completed for all 3 PDFs during the exercise |
 
-These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents. The exact backup URL should be confirmed against the private evidence before final instructor submission. The discovery method was manual browser inspection of `/old/`, not a directory-enumeration utility.
+These are outcomes reported from the practical exercise, not a claim that the same results apply to other systems or documents. The backup was listed at `https://medirozahospital.com/old/mediroza_db_backup_2019.sql`. The discovery method was manual browser inspection of `/old/`, not a directory-enumeration utility.
 
 ## Security observations and recommendations
 
