@@ -14,7 +14,7 @@
 
 During the authorized simulated assessment, reconnaissance and document-metadata analysis provided information that led to the discovery of a database backup in a web-accessible location. The backup was downloaded during the exercise and inspected. Its SQL structure and inserted data showed that it contained staff and shareholder information, including personal, contact, employment, salary, and corporate ownership data.
 
-This demonstrates a sensitive-file exposure in the simulated environment. The exposed backup could allow an unauthenticated visitor who can reach the file to obtain confidential organizational information. The finding is assessed as **High severity, provisional**, pending confirmation of the exact exposed URL, access conditions, and instructor validation.
+This demonstrates a sensitive-file exposure in the simulated environment. The exposed backup could allow an unauthenticated visitor who can reach the file to obtain confidential organizational information. The finding is assessed as **High severity, provisional**, pending instructor validation and confirmation of the assessment conditions.
 
 A separate information-disclosure observation was identified in PDF metadata. The metadata contained internal application details and a comment referring to a database backup location. This information helped guide further investigation.
 
@@ -73,11 +73,11 @@ The original SQL file contains confidential records and is not included in this 
 - **Severity:** High (provisional)
 - **Status:** Exposure demonstrated in the supplied exercise evidence
 - **Affected asset:** Simulated hospital web server, `/old/` directory index, and `mediroza_db_backup_2019.sql`
-- **Discovery method:** Reconnaissance, document-metadata review, directory/file enumeration, and retrieval of the backup
+- **Discovery method:** Reconnaissance, document-metadata review, manual browser inspection of `/old/`, and retrieval of the listed backup
 
 **Description**
 
-A database backup was discovered in a web-accessible directory and downloaded during the authorized exercise. Inspection of the SQL dump confirmed that it contained staff and shareholder tables with confidential personal, employment, salary, and ownership information.
+The `/old/` directory index exposed the filename `mediroza_db_backup_2019.sql`. The assessor opened the listed file and downloaded it during the authorized exercise. Inspection of the SQL dump confirmed that it contained staff and shareholder tables with confidential personal, employment, salary, and ownership information.
 
 The ability to retrieve the backup through the web server indicates that the file was not adequately protected from web access in the simulated environment.
 
