@@ -49,9 +49,9 @@ The public report intentionally omits the internal username and patient-related 
 
 ### 3.3 Manual inspection of the moved-data location
 
-After the PDF metadata comment referred to a database backup moved to an old web location, the assessor manually opened the `/old/` path in a browser to check the moved data. The web server returned a directory index that listed a SQL database backup. The backup was then accessed and downloaded for assessment.
+After the PDF metadata comment referred to a database backup moved to an old web location, the assessor manually opened the `/old/` path in a browser to check the moved data. The web server returned an auto-generated directory index titled `Index of /old/`. The listing exposed the file `mediroza_db_backup_2019.sql`, with a displayed last-modified time of `2026-09-04 02:02` and displayed size of `7k`. The listed file was then accessed and downloaded for assessment.
 
-This was a direct manual browser check, not the use of a directory-enumeration utility. The public report intentionally omits the full backup URL and filename; the private assessment evidence should retain the exact address and relevant response.
+This was a direct manual browser check, not the use of a directory-enumeration utility. The directory index and listed filename establish that directory listing exposed the backup's presence and location. The public report records the path and filename but does not reproduce the backup contents.
 
 ### 3.4 Backup inspection
 
@@ -68,11 +68,11 @@ The original SQL file contains confidential records and is not included in this 
 
 ## 4. Findings
 
-### Finding 1 — Sensitive database backup exposed through a web-accessible directory
+### Finding 1 — Directory listing exposed a sensitive database backup
 
 - **Severity:** High (provisional)
 - **Status:** Exposure demonstrated in the supplied exercise evidence
-- **Affected asset:** Simulated hospital web server and its database-backup file
+- **Affected asset:** Simulated hospital web server, `/old/` directory index, and `mediroza_db_backup_2019.sql`
 - **Discovery method:** Reconnaissance, document-metadata review, directory/file enumeration, and retrieval of the backup
 
 **Description**
@@ -132,7 +132,7 @@ Metadata disclosure may help an attacker identify internal users, technology in 
 
 - Original SQL backup and source PDF are confidential and are not committed to this repository.
 - No personal records, identifiers, contact information, salaries, shareholder identities, credentials, passwords, hashes, or unredacted screenshots are reproduced here.
-- The exact backup URL and complete HTTP response evidence are retained for confirmation against the private assessment evidence. The discovery method was manual browser inspection of `/old/`, where the server displayed a directory index.
+- The directory index identified the file at `https://medirozahospital.com/old/mediroza_db_backup_2019.sql`. The discovery method was manual browser inspection of `/old/`, where the server displayed a directory index. The displayed last-modified time and size are directory-listing metadata, not proof of when the backup was originally created.
 - The existence and contents of the retrieved backup are demonstrated by the supplied assessment evidence. The full extent of exposure to other parties is not established by the file alone.
 - Severity ratings are provisional and should be validated against the instructor's rubric and the confirmed access conditions.
 
