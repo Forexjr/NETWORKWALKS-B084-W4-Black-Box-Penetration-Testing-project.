@@ -1,3 +1,4 @@
+
 # Evidence handling
 
 This assessment involved confidential training evidence. This repository is a public portfolio and should contain **only sanitized, non-sensitive material**.
@@ -32,6 +33,7 @@ Files are named `m<milestone>-<short-description>.png`, so each filename documen
 
 | Filename | Milestone / Finding | What it shows |
 |---|---|---|
+| `m1-robots-txt-recon.png` | M1 / recon | robots.txt disallow entries, including `/old/` |
 | `m1-step1-username-not-found.png` | M1 / Finding 1 | Login form response for an unknown username |
 | `m1-step2-incorrect-password.png` | M1 / Finding 1 | Login form response for a valid username, wrong password |
 | `m1-step3-sql-injection-bypass.png` | M1 / Finding 2 | SQL injection payload entered in the login form |
@@ -48,5 +50,11 @@ Files are named `m<milestone>-<short-description>.png`, so each filename documen
 | `m2-file3-denied.png` | M2 / Finding 4 | Built-in dictionary exhausted, no match (hash redacted) |
 | `m2-file3-johntheripper.png` | M2 / Finding 4 | John the Ripper + RockYou successfully cracks file 3 (password redacted) |
 | `m2-file3-decrypt-dialog.png` | M2 / Finding 4 | PDF password entry dialog, file 3 |
+| `m2-qpdf-decrypt-commands.png` | M2 / Finding 4 | QPDF decrypting all 3 files (passwords redacted) |
+| `m3-exiftool-report1.png` | M3 / Finding 5 | ExifTool metadata, report 1 (patient name redacted) |
+| `m3-exiftool-report2.png` | M3 / Finding 5 | ExifTool metadata, report 2 (patient name redacted) |
+| `m3-exiftool-report3.png` | M3 / Finding 5 | ExifTool metadata, report 3 (internal username + patient name redacted), showing the backup-location comment |
+| `m3-directory-listing.png` | M3 / Finding 6 | `Index of /old/` directory listing exposing the backup filename |
+| `m3-sql-backup-structure.png` | M3 / Finding 7 | SQL backup header and table schema (structure only, no data rows) |
 
-Milestone 3 evidence (ExifTool metadata, directory listing, SQL backup structure) is pending and will be added to this index once provided.
+All 23 images listed above are included in this repository.
