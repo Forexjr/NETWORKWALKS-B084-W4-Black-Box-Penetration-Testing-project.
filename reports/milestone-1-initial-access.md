@@ -31,6 +31,8 @@ Testing of the patient portal login form identified a SQL injection vulnerabilit
 | Password submitted | (arbitrary) |
 | Application response | "Username not found" |
 
+![Login form showing "Username not found" for an unknown username](../evidence/redacted/m1-step1-username-not-found.png)
+
 **Observation:** The application explicitly confirms when a username does not exist in its records.
 
 ### Step 2 — Baseline: known username, wrong password
@@ -41,6 +43,8 @@ Testing of the patient portal login form identified a SQL injection vulnerabilit
 | Password submitted | (incorrect, arbitrary) |
 | Application response | "Incorrect password" |
 
+![Login form showing "Incorrect password" for the valid username admin](../evidence/redacted/m1-step2-incorrect-password.png)
+
 **Observation:** A *different* message is returned for a valid username with the wrong password. This confirms `admin` is a real, existing account, and reveals a username-enumeration weakness as a byproduct (documented separately as Finding 1 in Milestone 4).
 
 ### Step 3 — SQL injection authentication bypass
@@ -50,6 +54,8 @@ Testing of the patient portal login form identified a SQL injection vulnerabilit
 | Username submitted | `admin'--` |
 | Password submitted | (arbitrary — never validated) |
 | Application response | Authenticated "My lab reports" portal view |
+
+![Login form with the SQL injection payload admin'-- entered in the username field](../evidence/redacted/m1-step3-sql-injection-bypass.png)
 
 **Observation:** The payload `admin'--` terminates the application's underlying SQL query early and comments out the remainder of the query, including the password check. The application returned the authenticated portal view without ever validating a password. This is a complete authentication bypass.
 
@@ -62,6 +68,8 @@ Upon reaching the authenticated portal view (`patient/portal.php`), three passwo
 | 1 | Pathology report (patient name withheld) | Lab Ref LR-2024-1187 | PDF, encrypted |
 | 2 | Pathology report (patient name withheld) | Lab Ref LR-2024-1192 | PDF, encrypted |
 | 3 | Pathology report (patient name withheld) | Lab Ref LR-2024-1205 | PDF, encrypted |
+
+![Authenticated portal view listing three password-protected PDF lab reports, patient names redacted](../evidence/redacted/m1-step4-portal-access.png)
 
 All three PDFs were downloaded for further analysis in Milestone 2. Patient names are withheld from this report in line with the evidence-handling policy in this repository; they are visible only in the original, privately held evidence.
 
