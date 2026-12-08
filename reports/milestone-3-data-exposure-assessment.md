@@ -1,3 +1,4 @@
+
 # Milestone 3 — Data Exposure Assessment
 
 ## Assessment details
@@ -70,11 +71,17 @@ ExifTool was run against the decrypted PDFs. Metadata disclosed:
 
 The public report intentionally omits the internal username and patient-related document metadata.
 
+![ExifTool metadata output for report 1, patient name redacted](../evidence/redacted/m3-exiftool-report1.png)
+![ExifTool metadata output for report 2, patient name redacted](../evidence/redacted/m3-exiftool-report2.png)
+![ExifTool metadata output for report 3, internal username and patient name redacted, showing the backup-location comment](../evidence/redacted/m3-exiftool-report3.png)
+
 **Security significance:** Metadata can unintentionally disclose internal usernames, software details, operational comments, and file-location clues. In this exercise, inspecting metadata on the decrypted PDFs is what produced the lead to the exposed backup — this was a consequence of the password-auditing work above, not an independent early reconnaissance step.
 
 ### 3.5 Manual inspection of the moved-data location
 
 After the PDF metadata comment referred to a database backup moved to an old web location, the assessor manually opened the `/old/` path in a browser to check the moved data. The web server returned an auto-generated directory index titled `Index of /old/`. The listing exposed the file `mediroza_db_backup_2019.sql`, with a displayed last-modified time of `2026-09-04 02:02` and displayed size of `7k`. The listed file was then accessed and downloaded for assessment.
+
+![Browser showing the Index of /old/ directory listing exposing mediroza_db_backup_2019.sql](../evidence/redacted/m3-directory-listing.png)
 
 This was a direct manual browser check, not the use of a directory-enumeration utility. The directory index and listed filename establish that directory listing exposed the backup's presence and location. The public report records the path and filename but does not reproduce the backup contents.
 
@@ -83,6 +90,8 @@ Note: the displayed last-modified time reflects the directory listing, not the b
 ### 3.6 Backup inspection
 
 The downloaded SQL backup was inspected to identify its structure and the categories of information it contained.
+
+![Text editor showing the SQL backup's header and staff table schema (structure only — no data rows shown)](../evidence/redacted/m3-sql-backup-structure.png)
 
 The backup defined two tables:
 
