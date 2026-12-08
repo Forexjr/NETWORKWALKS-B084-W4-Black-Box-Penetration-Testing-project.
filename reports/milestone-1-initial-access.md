@@ -1,3 +1,4 @@
+
 # Milestone 1 — Initial Access
 
 ## Assessment details
@@ -16,7 +17,12 @@ Testing of the patient portal login form identified a SQL injection vulnerabilit
 
 ## 2. Approach
 
-1. Conducted reconnaissance on the target patient portal login form (`patient/login.php`).
+1. Conducted reconnaissance on the target patient portal login form (`patient/login.php`), including checking the site's `robots.txt` for disallowed paths.
+
+![robots.txt output listing /patient/, /staff/, and /old/ as disallowed](../evidence/redacted/m1-robots-txt-recon.png)
+
+**Note:** a robots.txt disallow entry is public information intended for web crawlers, not an access-control mechanism. It does not by itself prove a path is protected or even reachable, but the `/old/` entry here provided early reconnaissance context later connected to the Milestone 3 finding.
+
 2. Tested the authentication mechanism's behavior with a deliberately invalid username, to observe how the application responds to unknown accounts.
 3. Tested the authentication mechanism's behavior with a known-pattern username (`admin`) and an incorrect password, to observe how the application distinguishes a valid account from an invalid one.
 4. Based on the differing responses, tested whether the username field was vulnerable to SQL injection by submitting a classic authentication-bypass payload.
