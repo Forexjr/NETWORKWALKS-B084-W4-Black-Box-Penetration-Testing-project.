@@ -31,17 +31,3 @@
 *.csv
 *.jsonl
 *.log
-
-# Common screenshot and image formats; only add cleared, sanitized evidence intentionally
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.webp
-*.tif
-*.tiff
-
-# Exception: cleared, redacted evidence images explicitly approved for public release
-!evidence/public/*.png
-!evidence/public/*.jpg
-!evidence/public/*.jpeg
