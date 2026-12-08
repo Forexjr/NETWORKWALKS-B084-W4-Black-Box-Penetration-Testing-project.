@@ -118,11 +118,9 @@ See the [Milestone 3 Data Exposure Assessment](reports/milestone-3-data-exposure
 
 ## Evidence and confidentiality
 
-Only sanitized, non-sensitive supporting material is appropriate for this public repository. **No confidential evidence is published here.** Original screenshots, patient or employee information, SQL backups, PDF files or contents, recovered passwords, password hashes, credentials, and other sensitive assessment artifacts must remain private and out of Git history.
+Only sanitized, redacted supporting material is included in this public repository. **No confidential evidence is published here.** Original unredacted screenshots, patient or employee information, SQL backups, PDF files or contents, recovered passwords, password hashes, credentials, and other sensitive assessment artifacts must remain private and out of Git history.
 
-`evidence/public/` contains a set of redacted, cleared screenshots from the PDF password-auditing process (Milestone 2), with recovered passwords and full PDF hashes blacked out before publication. See [`evidence/public/README.md`](evidence/public/README.md) for the full list and what each one shows.
-
-See [`evidence/README.md`](evidence/README.md) for the public evidence policy and the safe directory layout. The `evidence/private/` path is excluded by `.gitignore` as a precaution; do not put confidential assessment files into this repository, even if ignored.
+Redacted, sanitized screenshots supporting the findings are included in [`evidence/redacted/`](evidence/redacted/). See [`evidence/README.md`](evidence/README.md) for the full evidence policy, redaction checklist, and an index mapping each image to its finding. The `evidence/private/` path is excluded by `.gitignore` as a precaution; do not put confidential assessment files into this repository, even if ignored.
 
 ## Milestone 1 — Initial Access
 
@@ -169,20 +167,9 @@ The final assessment report consolidates all authorized testing activities acros
 │   └── milestone-4-penetration-testing-report.md
 └── evidence/
     ├── README.md
-    └── public/
+    └── redacted/
         ├── README.md
-        ├── pdf1_hash.png
-        ├── pdf1_crack.png
-        ├── pdf1_cracked.png
-        ├── pdf_1.png
-        ├── pdf2_hash.png
-        ├── pdf2_crack.png
-        ├── pdf2_cracked.png
-        ├── pdf2.png
-        ├── pdf3_crack.png
-        ├── pdf3_denied.png
-        ├── JTP.png
-        └── pdf3.png
+        └── (sanitized, redacted evidence screenshots — see evidence/README.md for the index)
 ```
 
 ## Skills demonstrated
