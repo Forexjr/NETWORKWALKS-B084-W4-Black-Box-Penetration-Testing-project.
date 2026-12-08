@@ -1,3 +1,4 @@
+
 # Milestone 2 — Data Extraction
 
 ## Assessment details
@@ -68,6 +69,10 @@ Different files did not all yield to the same technique — this is documented e
 ![Built-in dictionary exhausted with no match for file 3, hash redacted](../evidence/redacted/m2-file3-denied.png)
 ![John the Ripper terminal successfully cracking file 3 with RockYou, recovered password redacted](../evidence/redacted/m2-file3-johntheripper.png)
 ![PDF password entry dialog for patient_report_3.pdf](../evidence/redacted/m2-file3-decrypt-dialog.png)
+
+All three recovered passwords were then used to decrypt their respective files with QPDF:
+
+![Terminal showing qpdf --decrypt commands for all three files, passwords redacted](../evidence/redacted/m2-qpdf-decrypt-commands.png)
 
 ## 4. Why this matters
 
