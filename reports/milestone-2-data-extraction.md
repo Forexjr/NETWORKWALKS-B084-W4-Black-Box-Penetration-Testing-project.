@@ -34,6 +34,11 @@ Different files did not all yield to the same technique — this is documented e
 | Outcome | **Password recovered** on first attempt ("PASSWORD CRACKED SUCCESSFULLY") |
 | Decryption | Successful via `qpdf --decrypt` using the recovered password |
 
+![Hash extraction for patient_report_1.pdf, hash value redacted](../evidence/redacted/m2-file1-hash.png)
+![Password cracker in progress for file 1, recovered password redacted](../evidence/redacted/m2-file1-crack-progress.png)
+![Password cracked successfully for file 1, password and hash redacted](../evidence/redacted/m2-file1-cracked-result.png)
+![PDF password entry dialog for patient_report_1.pdf](../evidence/redacted/m2-file1-decrypt-dialog.png)
+
 ### File 2 — `patient_report_2.pdf`
 
 | Step | Result |
@@ -42,6 +47,11 @@ Different files did not all yield to the same technique — this is documented e
 | Cracking method | NetworkWalks Password Cracker, built-in 100-entry dictionary |
 | Outcome | **Password recovered** ("PASSWORD CRACKED SUCCESSFULLY") |
 | Decryption | Successful via `qpdf --decrypt` using the recovered password |
+
+![Hash extraction for patient_report_2.pdf, hash value redacted](../evidence/redacted/m2-file2-hash.png)
+![Password cracker in progress for file 2, recovered password redacted](../evidence/redacted/m2-file2-crack-progress.png)
+![Password cracked successfully for file 2, password and hash redacted](../evidence/redacted/m2-file2-cracked-result.png)
+![PDF password entry dialog for patient_report_2.pdf](../evidence/redacted/m2-file2-decrypt-dialog.png)
 
 ### File 3 — `patient_report_3.pdf`
 
@@ -53,6 +63,11 @@ Different files did not all yield to the same technique — this is documented e
 | Cracking method (2nd attempt) | John the Ripper on Kali Linux, using the RockYou wordlist |
 | Outcome (2nd attempt) | **Password recovered** — "1 password hash cracked, 0 left" |
 | Decryption | Successful via `qpdf --decrypt` using the recovered password |
+
+![Password cracker mid-attempt for file 3, built-in dictionary, hash redacted](../evidence/redacted/m2-file3-crack-progress.png)
+![Built-in dictionary exhausted with no match for file 3, hash redacted](../evidence/redacted/m2-file3-denied.png)
+![John the Ripper terminal successfully cracking file 3 with RockYou, recovered password redacted](../evidence/redacted/m2-file3-johntheripper.png)
+![PDF password entry dialog for patient_report_3.pdf](../evidence/redacted/m2-file3-decrypt-dialog.png)
 
 ## 4. Why this matters
 
